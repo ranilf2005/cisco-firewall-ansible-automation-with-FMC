@@ -6,7 +6,7 @@
 [![cisco.fmcansible](https://img.shields.io/badge/collection-cisco.fmcansible-049fd9?logo=cisco)](https://galaxy.ansible.com/ui/repo/published/cisco/fmcansible/)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 
-Ansible playbooks that automate **Cisco Secure Firewall Management Center (FMC)** with the **`cisco.fmcansible`** collection: read domains, network objects and security zones, then create network objects safely. This is the code for **Lab 2 · Part 3** of the [Secure Firewall Automation dCloud lab](https://ranilf2005.github.io/dcloud_automation/lab2-ansible/); it matches the `ansible/` folder of the dCloud starter kit (`~/secure-firewall-automation-starter/ansible`), with the same playbook names and FMC operations.
+Ansible playbooks that automate **Cisco Secure Firewall Management Center (FMC)** with the **`cisco.fmcansible`** collection: read domains, network objects and security zones, then create network objects safely. Everything you need is in this repository: the playbooks in [`ansible/`](./ansible), a settings template ([`.env.example`](./.env.example)) and a step-by-step [lab guide](./docs/lab-guide.md). This is **Part 3** of a three-part series ([Python](https://github.com/ranilf2005/cisco-firewall-automation-with-python), [Terraform](https://github.com/ranilf2005/cisco-firewall-managing-FMC-objects-with-terraform), Ansible).
 
 > [!WARNING]
 > **Lab and learning use only.** Run this against a lab FMC. Review the plan output before applying changes, and follow your change-control process.
@@ -20,7 +20,7 @@ flowchart LR
   gv["group_vars/all.yml<br/>settings from env"] -.-> pb
 ```
 
-**Status:** `1.1.0` · Beta · for labs, demos and workshops — not production. Built for FMC 7.6 in the Cisco dCloud lab.
+**Status:** `1.2.0` · Beta · for labs, demos and workshops — not production. Tested with FMC 7.6.
 
 ## Use Case
 
@@ -40,7 +40,7 @@ flowchart LR
 - Task-based playbooks that are easy to read, review and extend.
 
 **Challenges solved during development**
-- Running locally (no SSH) while switching to the httpapi connection only for FMC calls. The starter kit repeated the connection settings inside every task; here they live once in `vars/fmc_connection.yml`.
+- Running locally (no SSH) while switching to the httpapi connection only for FMC calls. The connection settings live once in `vars/fmc_connection.yml` instead of being repeated in every task.
 - Making the create playbook safe to re-run: it looks up existing network and host objects and skips them, instead of failing with a duplicate error.
 - Keeping credentials out of the repository: `group_vars/all.yml` reads them from environment variables.
 
@@ -55,7 +55,7 @@ flowchart LR
 
 | Requirement | Notes |
 |---|---|
-| Cisco Secure Firewall Management Center | 7.x with REST API enabled (dCloud lab: FMC 7.6) |
+| Cisco Secure Firewall Management Center | 7.x with REST API enabled (tested with 7.6) |
 | FMC API user | Dedicated account with rights to read and create objects |
 | Python | 3.10 or later |
 | ansible-core | 2.15 or later |
@@ -102,7 +102,7 @@ export FMC_DOMAIN_UUID=<uuid printed by get_domain.yml>
 
 | Variable (environment) | Ansible variable | Default | Purpose |
 |---|---|---|---|
-| `FMC_HOST` | `fmc_hostname` | `https://198.18.1.10` | FMC URL, must be `https://` |
+| `FMC_HOST` | `fmc_hostname` | — (required) | Your FMC URL, `https://<your-fmc-address>` |
 | `FMC_USERNAME` | `fmc_username` | — (required) | API user |
 | `FMC_PASSWORD` | `fmc_password` | — (required) | API password |
 | `FMC_VERIFY_SSL` | `fmc_verify_ssl` | `true` | Certificate checks (set `false` for a lab FMC only) |
@@ -153,7 +153,7 @@ ansible/
     create_network_objects.yml  7D write (plan / apply)
     tasks/preflight.yml     settings checks
 docs/
-  lab-guide.md              Step-by-step lab (dCloud)
+  lab-guide.md              Step-by-step lab
   REFERENCES.md             Cisco and collection documentation
   images/                   Screenshots for the guide
 ansible.cfg, requirements.txt, requirements.yml, .env.example, .yamllint
@@ -164,7 +164,6 @@ LICENSE, NOTICE, SECURITY.md
 ## Documentation
 
 - [Lab guide](./docs/lab-guide.md) — full walkthrough with expected output
-- [Published lab (with screenshots)](https://ranilf2005.github.io/dcloud_automation/lab2-ansible/)
 - [References](./docs/REFERENCES.md)
 - [cisco.fmcansible on Ansible Galaxy](https://galaxy.ansible.com/ui/repo/published/cisco/fmcansible/) and [source](https://github.com/CiscoDevNet/FMCAnsible)
 - [Security](./SECURITY.md)
@@ -172,7 +171,7 @@ LICENSE, NOTICE, SECURITY.md
 ## Related Sandbox
 
 - [Cisco DevNet Sandbox](https://developer.cisco.com/site/sandbox/) — search for "Secure Firewall" / "FMC".
-- The lab itself runs in **Cisco dCloud** ("Secure Firewall Automation").
+- [Cisco Modeling Labs](https://developer.cisco.com/modeling-labs/) — build your own FMC/FTD lab.
 - Companion repos: [Python](https://github.com/ranilf2005/cisco-firewall-automation-with-python) (Part 1) and [Terraform](https://github.com/ranilf2005/cisco-firewall-managing-FMC-objects-with-terraform) (Part 2).
 
 ## Links to DevNet Learning Labs
@@ -214,4 +213,4 @@ Third-party tools are invoked, not redistributed: Ansible / ansible-core, `cisco
 
 This is an independent community project. It is **not** an official Cisco product, is **not** supported by Cisco TAC, and comes with no Cisco warranty. It is intended for lab, demo and enablement use. Review [SECURITY.md](./SECURITY.md) before running it against any FMC.
 
-Cisco, Cisco Secure Firewall, Firewall Management Center, Firepower Threat Defense and Cisco dCloud are trademarks or registered trademarks of Cisco Systems, Inc.
+Cisco, Cisco Secure Firewall, Firewall Management Center, Firepower Threat Defense and Cisco Modeling Labs are trademarks or registered trademarks of Cisco Systems, Inc.

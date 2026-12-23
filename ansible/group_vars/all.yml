@@ -5,12 +5,12 @@
 # so no credentials are committed (see .env.example). In production, use
 # ansible-vault or your CI/CD secret store instead.
 
-fmc_hostname: "{{ lookup('ansible.builtin.env', 'FMC_HOST') | default('https://198.18.1.10', true) }}"
+fmc_hostname: "{{ lookup('ansible.builtin.env', 'FMC_HOST') }}"
 fmc_username: "{{ lookup('ansible.builtin.env', 'FMC_USERNAME') }}"
 fmc_password: "{{ lookup('ansible.builtin.env', 'FMC_PASSWORD') }}"
 
 # Certificate checks. Keep true; set FMC_VERIFY_SSL=false only for a lab FMC
-# with a self-signed certificate (the dCloud lab).
+# with a self-signed certificate.
 fmc_verify_ssl: "{{ lookup('ansible.builtin.env', 'FMC_VERIFY_SSL') | default('true', true) | bool }}"
 
 # Domain UUID from get_domain.yml (USE CASE 7A).

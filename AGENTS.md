@@ -3,7 +3,7 @@
 Guidance for AI coding assistants working in this repository.
 
 ## What this repo is
-Ansible playbooks that automate Cisco Secure Firewall Management Center (FMC) with the `cisco.fmcansible` collection (`fmc_configuration` module, httpapi connection), for the dCloud "Secure Firewall Automation" lab (Lab 2, Part 3).
+Ansible playbooks that automate Cisco Secure Firewall Management Center (FMC) with the `cisco.fmcansible` collection (`fmc_configuration` module, httpapi connection), with a step-by-step lab guide (Part 3 of a Python / Terraform / Ansible series).
 
 ## Layout
 - `ansible/inventory.yml` – localhost only.

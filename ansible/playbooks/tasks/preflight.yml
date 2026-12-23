@@ -7,9 +7,10 @@
       - fmc_hostname is match('^https://')
       - fmc_username | length > 0
       - fmc_password | length > 0
+      - "'<' not in (fmc_hostname ~ fmc_username ~ fmc_password)"
     fail_msg: >-
-      Set FMC_HOST (https://...), FMC_USERNAME and FMC_PASSWORD in your environment
-      (cp .env.example .env, edit it, then: set -a; source .env; set +a).
+      Set FMC_HOST (https://...), FMC_USERNAME and FMC_PASSWORD to your own values and
+      replace every <...> placeholder (cp .env.example .env, edit it, then: set -a; source .env; set +a).
     quiet: true
 
 - name: Check domain UUID (from get_domain.yml)

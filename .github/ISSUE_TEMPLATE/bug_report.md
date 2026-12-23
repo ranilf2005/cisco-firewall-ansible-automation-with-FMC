@@ -15,7 +15,7 @@ labels: bug
 **Environment**
 - ansible-core version (`ansible --version`) and `ansible-galaxy collection list cisco.fmcansible`:
 - FMC version:
-- Lab (dCloud / CML / own):
+- Lab type (CML, virtual lab, test appliance):
 
 **Output**
 Remove passwords, tokens, IP addresses, hostnames and IDs before posting.
