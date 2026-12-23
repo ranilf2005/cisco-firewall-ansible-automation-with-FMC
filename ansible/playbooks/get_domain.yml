@@ -27,4 +27,8 @@
 
     - name: Next step
       ansible.builtin.debug:
-        msg: "export FMC_DOMAIN_UUID={{ (ansible_facts['domains'] | selectattr('name', 'equalto', 'Global') | first | default(ansible_facts['domains'][0])).uuid }}"
+        msg: "export FMC_DOMAIN_UUID={{ global_domain.uuid }}"
+      vars:
+        global_domain: >-
+          {{ ansible_facts['domains'] | selectattr('name', 'equalto', 'Global')
+             | first | default(ansible_facts['domains'][0]) }}
