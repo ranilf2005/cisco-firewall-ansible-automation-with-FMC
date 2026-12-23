@@ -1,0 +1,14 @@
+---
+# SPDX-FileCopyrightText: 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Connection settings loaded by the playbooks (vars_files). They switch the
+# play from the local connection to the cisco.fmcansible httpapi connection,
+# which logs in to FMC and sends the REST API calls.
+ansible_connection: ansible.netcommon.httpapi
+ansible_network_os: cisco.fmcansible.fmc
+ansible_host: "{{ fmc_hostname | regex_replace('^https?://', '') | regex_replace('[:/].*$', '') }}"
+ansible_user: "{{ fmc_username }}"
+ansible_password: "{{ fmc_password }}"
+ansible_httpapi_use_ssl: true
+ansible_httpapi_port: 443
+ansible_httpapi_validate_certs: "{{ fmc_verify_ssl | bool }}"

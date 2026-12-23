@@ -1,0 +1,28 @@
+---
+# SPDX-FileCopyrightText: 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# USE CASE 7C (read-only): list security zones in the domain.
+- name: Get FMC security zones
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - ../vars/fmc_connection.yml
+  tasks:
+    - name: Preflight
+      ansible.builtin.include_tasks: tasks/preflight.yml
+
+    - name: Get security zones
+      cisco.fmcansible.fmc_configuration:
+        operation: getAllSecurityZoneObject
+        path_params:
+          domainUUID: "{{ domain_uuid }}"
+        query_params:
+          expanded: true
+        register_as: security_zones
+
+    - name: Show security zones
+      ansible.builtin.debug:
+        msg: "{{ item.name }} ({{ item.interfaceMode | default('n/a') }})"
+      loop: "{{ ansible_facts['security_zones'] }}"
+      loop_control:
+        label: "{{ item.name }}"

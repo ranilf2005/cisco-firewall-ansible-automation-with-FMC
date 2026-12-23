@@ -1,0 +1,22 @@
+# Secrets
+.env
+*.vault
+vault_pass*
+.vault_pass*
+
+# Ansible
+*.retry
+.ansible/
+collections/ansible_collections/
+
+# Python
+fw/
+venv/
+.venv/
+__pycache__/
+
+# Editors / OS
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db

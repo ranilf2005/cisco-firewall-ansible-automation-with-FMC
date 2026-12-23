@@ -1,0 +1,20 @@
+---
+# SPDX-FileCopyrightText: 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Loaded automatically for every host. Values come from environment variables
+# so no credentials are committed (see .env.example). In production, use
+# ansible-vault or your CI/CD secret store instead.
+
+fmc_hostname: "{{ lookup('ansible.builtin.env', 'FMC_HOST') | default('https://198.18.1.10', true) }}"
+fmc_username: "{{ lookup('ansible.builtin.env', 'FMC_USERNAME') }}"
+fmc_password: "{{ lookup('ansible.builtin.env', 'FMC_PASSWORD') }}"
+
+# Certificate checks. Keep true; set FMC_VERIFY_SSL=false only for a lab FMC
+# with a self-signed certificate (the dCloud lab).
+fmc_verify_ssl: "{{ lookup('ansible.builtin.env', 'FMC_VERIFY_SSL') | default('true', true) | bool }}"
+
+# Domain UUID from get_domain.yml (USE CASE 7A).
+domain_uuid: "{{ lookup('ansible.builtin.env', 'FMC_DOMAIN_UUID') }}"
+
+# Write playbooks show their plan only, unless run with -e allow_changes=true
+allow_changes: false

@@ -1,0 +1,25 @@
+---
+# SPDX-FileCopyrightText: 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+- name: Check FMC settings
+  ansible.builtin.assert:
+    that:
+      - fmc_hostname is match('^https://')
+      - fmc_username | length > 0
+      - fmc_password | length > 0
+    fail_msg: >-
+      Set FMC_HOST (https://...), FMC_USERNAME and FMC_PASSWORD in your environment
+      (cp .env.example .env, edit it, then: set -a; source .env; set +a).
+    quiet: true
+
+- name: Check domain UUID (from get_domain.yml)
+  ansible.builtin.assert:
+    that: domain_uuid | length > 0
+    fail_msg: "domain_uuid is empty. Run playbooks/get_domain.yml and export FMC_DOMAIN_UUID=<uuid>."
+    quiet: true
+  when: require_domain | default(true) | bool
+
+- name: Warn when certificate checks are off
+  ansible.builtin.debug:
+    msg: "fmc_verify_ssl is false: certificate checks are OFF. Use this only in a lab."
+  when: not (fmc_verify_ssl | bool)

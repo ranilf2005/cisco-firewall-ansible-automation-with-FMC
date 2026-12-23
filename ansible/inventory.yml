@@ -1,0 +1,11 @@
+---
+# SPDX-FileCopyrightText: 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# WHERE Ansible runs: this machine. FMC is reached over HTTPS by the
+# cisco.fmcansible httpapi connection (see vars/fmc_connection.yml), so it
+# does not need to be in the inventory.
+all:
+  hosts:
+    localhost:
+      ansible_connection: local
+      ansible_python_interpreter: "{{ ansible_playbook_python }}"

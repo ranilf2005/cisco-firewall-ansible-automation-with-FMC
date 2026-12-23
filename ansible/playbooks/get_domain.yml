@@ -1,0 +1,30 @@
+---
+# SPDX-FileCopyrightText: 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# USE CASE 7A (read-only): list FMC domains and their UUIDs.
+- name: Get FMC domains
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - ../vars/fmc_connection.yml
+  vars:
+    require_domain: false
+  tasks:
+    - name: Preflight
+      ansible.builtin.include_tasks: tasks/preflight.yml
+
+    - name: Get domains
+      cisco.fmcansible.fmc_configuration:
+        operation: getAllDomain
+        register_as: domains
+
+    - name: Show domains
+      ansible.builtin.debug:
+        msg: "{{ item.name }}  uuid={{ item.uuid }}"
+      loop: "{{ ansible_facts['domains'] }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    - name: Next step
+      ansible.builtin.debug:
+        msg: "export FMC_DOMAIN_UUID={{ (ansible_facts['domains'] | selectattr('name', 'equalto', 'Global') | first | default(ansible_facts['domains'][0])).uuid }}"

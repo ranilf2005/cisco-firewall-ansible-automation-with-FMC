@@ -1,0 +1,74 @@
+---
+# SPDX-FileCopyrightText: 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# USE CASE 7D (WRITE): create network objects.
+# - Objects that already exist (same name) are skipped, so re-runs are safe.
+# - Shows the plan and stops unless run with -e allow_changes=true.
+- name: Create multiple network objects
+  hosts: localhost
+  gather_facts: false
+  vars_files:
+    - ../vars/fmc_connection.yml
+  vars:
+    # Change the name to something unique before your first run.
+    objects_payload:
+      - name: ANSIBLE_TEST_NET_02
+        value: 10.99.98.0/24
+        type: Network
+        description: Test object created by Ansible
+  tasks:
+    - name: Preflight
+      ansible.builtin.include_tasks: tasks/preflight.yml
+
+    - name: Get existing network objects
+      cisco.fmcansible.fmc_configuration:
+        operation: getAllNetworkObject
+        path_params:
+          domainUUID: "{{ domain_uuid }}"
+        register_as: existing_networks
+
+    - name: Get existing host objects
+      cisco.fmcansible.fmc_configuration:
+        operation: getAllHostObject
+        path_params:
+          domainUUID: "{{ domain_uuid }}"
+        register_as: existing_hosts
+
+    - name: Build the plan
+      ansible.builtin.set_fact:
+        existing_names: "{{ (ansible_facts['existing_networks'] + ansible_facts['existing_hosts']) | map(attribute='name') | list }}"
+
+    - name: Split into new and existing objects
+      ansible.builtin.set_fact:
+        objects_to_create: "{{ objects_payload | rejectattr('name', 'in', existing_names) | list }}"
+
+    - name: Show plan
+      ansible.builtin.debug:
+        msg:
+          - "Already exist (skipped): {{ objects_payload | map(attribute='name') | difference(objects_to_create | map(attribute='name')) | list }}"
+          - "To create: {{ objects_to_create | map(attribute='name') | list }}"
+
+    - name: Plan only (re-run with -e allow_changes=true to apply)
+      ansible.builtin.debug:
+        msg: "No changes made. Review the plan above, then re-run with -e allow_changes=true."
+      when:
+        - objects_to_create | length > 0
+        - not (allow_changes | bool)
+
+    - name: End play when only planning or nothing to do
+      ansible.builtin.meta: end_play
+      when: (objects_to_create | length == 0) or not (allow_changes | bool)
+
+    - name: Create objects
+      cisco.fmcansible.fmc_configuration:
+        operation: createMultipleNetworkObject
+        path_params:
+          domainUUID: "{{ domain_uuid }}"
+        query_params:
+          bulk: true
+        data: "{{ objects_to_create }}"
+        register_as: result
+
+    - name: Show result
+      ansible.builtin.debug:
+        var: ansible_facts["result"]
