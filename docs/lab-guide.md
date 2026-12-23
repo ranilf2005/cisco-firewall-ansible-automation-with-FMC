@@ -72,6 +72,8 @@ ansible/
     └── tasks/preflight.yml           # settings checks
 ```
 
+> **Coming from the dCloud starter kit?** The playbook names and FMC operations are the same. Two differences: the FMC connection settings live once in `vars/fmc_connection.yml` (the starter repeated them in every task), and the settings come from environment variables instead of being typed into `group_vars/all.yml`.
+
 ## Step 5 — Verify the inventory
 
 ```bash

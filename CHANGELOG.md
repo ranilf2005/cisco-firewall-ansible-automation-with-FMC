@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] – 2026-12-23
+
+### Changed
+- Aligned with the dCloud starter kit's `ansible/` folder: same playbooks and FMC operations; list operations now request `limit: 1000` as the starter did.
+- README and lab guide explain the differences from the starter (connection settings in one file, settings from environment variables) and add rollback notes.
+
+### Added
+- `docs/REFERENCES.md`.
+
+### Removed
+- The uploaded `secure-firewall-automation-starter/` copy (plain-text placeholder password in `group_vars/all.yml`, certificate checks off, Python/Terraform code for the other repos). Its Ansible content is merged here.
+
 ## [1.0.0] – 2026-12-23
 
 ### Added

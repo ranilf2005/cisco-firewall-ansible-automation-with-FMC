@@ -18,6 +18,7 @@
           domainUUID: "{{ domain_uuid }}"
         query_params:
           expanded: true
+          limit: 1000
         register_as: security_zones
 
     - name: Show security zones

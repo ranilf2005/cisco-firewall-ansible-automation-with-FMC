@@ -18,6 +18,7 @@
           domainUUID: "{{ domain_uuid }}"
         query_params:
           expanded: true
+          limit: 1000
         register_as: network_objects
 
     - name: Show network objects

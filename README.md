@@ -6,7 +6,7 @@
 [![cisco.fmcansible](https://img.shields.io/badge/collection-cisco.fmcansible-049fd9?logo=cisco)](https://galaxy.ansible.com/ui/repo/published/cisco/fmcansible/)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](./CODE_OF_CONDUCT.md)
 
-Ansible playbooks that automate **Cisco Secure Firewall Management Center (FMC)** with the **`cisco.fmcansible`** collection: read domains, network objects and security zones, then create network objects safely. This is the code for **Lab 2 · Part 3** of the [Secure Firewall Automation dCloud lab](https://ranilf2005.github.io/dcloud_automation/lab2-ansible/).
+Ansible playbooks that automate **Cisco Secure Firewall Management Center (FMC)** with the **`cisco.fmcansible`** collection: read domains, network objects and security zones, then create network objects safely. This is the code for **Lab 2 · Part 3** of the [Secure Firewall Automation dCloud lab](https://ranilf2005.github.io/dcloud_automation/lab2-ansible/); it matches the `ansible/` folder of the dCloud starter kit (`~/secure-firewall-automation-starter/ansible`), with the same playbook names and FMC operations.
 
 > [!WARNING]
 > **Lab and learning use only.** Run this against a lab FMC. Review the plan output before applying changes, and follow your change-control process.
@@ -20,7 +20,7 @@ flowchart LR
   gv["group_vars/all.yml<br/>settings from env"] -.-> pb
 ```
 
-**Status:** `1.0.0` · Beta · for labs, demos and workshops — not production. Built for FMC 7.6 in the Cisco dCloud lab.
+**Status:** `1.1.0` · Beta · for labs, demos and workshops — not production. Built for FMC 7.6 in the Cisco dCloud lab.
 
 ## Use Case
 
@@ -40,7 +40,7 @@ flowchart LR
 - Task-based playbooks that are easy to read, review and extend.
 
 **Challenges solved during development**
-- Running locally (no SSH) while switching to the httpapi connection only for FMC calls (`vars/fmc_connection.yml`).
+- Running locally (no SSH) while switching to the httpapi connection only for FMC calls. The starter kit repeated the connection settings inside every task; here they live once in `vars/fmc_connection.yml`.
 - Making the create playbook safe to re-run: it looks up existing network and host objects and skips them, instead of failing with a duplicate error.
 - Keeping credentials out of the repository: `group_vars/all.yml` reads them from environment variables.
 
@@ -124,6 +124,8 @@ ansible-playbook -i ansible/inventory.yml ansible/playbooks/create_network_objec
 ansible-playbook -i ansible/inventory.yml ansible/playbooks/create_network_objects.yml -e allow_changes=true
 ```
 
+**Rollback (lab):** delete the test object (for example `ANSIBLE_TEST_NET_02`) in **Objects ▸ Object Management ▸ Network**. It is not used by any rule, so no deployment is needed.
+
 Reading the output: **`ok`** (green) means nothing changed; **`changed`** (yellow) means FMC was modified. The objects are not used by any rule, so no deployment is needed.
 
 ### Running the checks
@@ -152,6 +154,7 @@ ansible/
     tasks/preflight.yml     settings checks
 docs/
   lab-guide.md              Step-by-step lab (dCloud)
+  REFERENCES.md             Cisco and collection documentation
   images/                   Screenshots for the guide
 ansible.cfg, requirements.txt, requirements.yml, .env.example, .yamllint
 AGENTS.md, CHANGELOG.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md,
@@ -162,6 +165,7 @@ LICENSE, NOTICE, SECURITY.md
 
 - [Lab guide](./docs/lab-guide.md) — full walkthrough with expected output
 - [Published lab (with screenshots)](https://ranilf2005.github.io/dcloud_automation/lab2-ansible/)
+- [References](./docs/REFERENCES.md)
 - [cisco.fmcansible on Ansible Galaxy](https://galaxy.ansible.com/ui/repo/published/cisco/fmcansible/) and [source](https://github.com/CiscoDevNet/FMCAnsible)
 - [Security](./SECURITY.md)
 

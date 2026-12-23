@@ -25,6 +25,8 @@
         operation: getAllNetworkObject
         path_params:
           domainUUID: "{{ domain_uuid }}"
+        query_params:
+          limit: 1000
         register_as: existing_networks
 
     - name: Get existing host objects
@@ -32,6 +34,8 @@
         operation: getAllHostObject
         path_params:
           domainUUID: "{{ domain_uuid }}"
+        query_params:
+          limit: 1000
         register_as: existing_hosts
 
     - name: Build the plan
